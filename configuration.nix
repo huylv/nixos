@@ -65,7 +65,20 @@
     #power-profiles-daemon.enable = true;
     tuned.enable = true;
     upower.enable = true;
+
+    # For Niri
+    greetd = {
+      enable = true;
+      settings = {
+        default_session = {
+          command = "${config.programs.niri.package}/bin/niri-session";
+          user = "huyle";
+        };
+      };
+    };
   };
+
+  systemd.user.services.niri.enableDefaultPath = false;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."huyle" = {
