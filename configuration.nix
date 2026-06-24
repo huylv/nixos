@@ -89,7 +89,7 @@
     jujutsu
     jjui
     wezterm
-    # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    zsh
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
