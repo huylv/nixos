@@ -103,6 +103,8 @@
     jjui
     wezterm
     zsh
+    nil
+    nixd
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
@@ -114,7 +116,11 @@
   #   enableSSHSupport = true;
   # };
 
-  programs.niri.enable = true;
+  programs = {
+    niri.enable = true;
+    # google-chrome = true;
+    firefox.enable = true;
+  };
 
   # List services that you want to enable:
 
