@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, ... }:
+{ inputs, config, pkgs, ... }:
 
 {
   imports =
@@ -17,6 +17,9 @@
       "nix-command"
       "flakes"
     ];
+
+    extra-substituters = [ "https://noctalia.cachix.org"];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWp0xNNFQsBRglJzxWPp3dkU4="];
   };
 
   # Bootloader.
@@ -85,6 +88,7 @@
     git
     jujutsu
     jjui
+    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
