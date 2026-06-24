@@ -19,7 +19,7 @@
     ];
 
     extra-substituters = [ "https://noctalia.cachix.org"];
-    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWp0xNNFQsBRglJzxWPp3dkU4="];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
   };
 
   # Bootloader.
@@ -88,7 +88,7 @@
     git
     jujutsu
     jjui
-    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -98,6 +98,8 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
+
+  programs.niri.enable = true;
 
   # List services that you want to enable:
 
