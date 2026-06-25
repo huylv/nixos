@@ -105,6 +105,9 @@
     zsh
     nil
     nixd
+    tigervnc
+    xwayland
+    xwayland-satellite
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
