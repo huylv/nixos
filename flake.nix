@@ -1,16 +1,11 @@
 {
   inputs = {
-    nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixos-26.05";
-    };
-
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    noctalia.url = "github:noctalia-dev/noctalia";
+    wezterm.url = "github:wezterm/wezterm?dir=nix";
   };
 
-  outputs = inputs@{ self, nixpkgs, ... }: {
+  outputs = inputs @ { self, nixpkgs, ... }: {
     nixosConfigurations = {
       EULT-PF3RWA81 = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };

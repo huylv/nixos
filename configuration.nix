@@ -18,8 +18,14 @@
       "flakes"
     ];
 
-    extra-substituters = [ "https://noctalia.cachix.org"];
-    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+    substituters = [
+      "https://noctalia.cachix.org"
+      "https://wezterm.cachix.org"
+    ];
+    trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "wezterm.cachix.org-1:kAbhjYUC9qvblTE+s7S+kl5XM1zVa4skO+E/1IDWdH0="
+    ];
   };
 
   # Bootloader.
@@ -112,12 +118,14 @@
     jjui
     fish
     zsh
-    wezterm
+    # Wezterm nightly
+    inputs.wezterm.packages.${pkgs.system}.default
     nil
     nixd
     tigervnc
     xwayland
     xwayland-satellite
+    # Noctalia V5 Alpha
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     google-chrome
     firefox
