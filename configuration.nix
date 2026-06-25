@@ -108,7 +108,10 @@
     tigervnc
     xwayland
     xwayland-satellite
+    niri
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    google-chrome
+    firefox
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -118,12 +121,6 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
-
-  programs = {
-    niri.enable = true;
-    # google-chrome = true;
-    firefox.enable = true;
-  };
 
   # List services that you want to enable:
 
