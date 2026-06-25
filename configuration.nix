@@ -108,7 +108,6 @@
     tigervnc
     xwayland
     xwayland-satellite
-    niri
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     google-chrome
     firefox
@@ -121,6 +120,8 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
+
+  programs.niri.enable = true;
 
   # List services that you want to enable:
 
