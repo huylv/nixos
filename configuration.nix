@@ -90,7 +90,8 @@
     isNormalUser = true;
     description = "Huy Le";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    shell = pkgs.fish;
+    # packages = with pkgs; [];
   };
 
   # Allow unfree packages
@@ -109,8 +110,9 @@
     git
     jujutsu
     jjui
-    wezterm
+    fish
     zsh
+    wezterm
     nil
     nixd
     tigervnc
@@ -130,7 +132,10 @@
   #   enableSSHSupport = true;
   # };
 
-  programs.niri.enable = true;
+  programs = {
+    niri.enable = true;
+    fish.enable = true;
+  };
 
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
 
