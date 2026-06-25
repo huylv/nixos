@@ -87,6 +87,8 @@
       enable = true;
       package = pkgs.espanso-wayland;
     };
+
+    timesyncd.enable = true;
   };
 
   systemd.user.services.niri.enableDefaultPath = false;
