@@ -76,6 +76,11 @@
         };
       };
     };
+
+    espanso = {
+      enable = true;
+      package = pkgs.espanso-wayland;
+    };
   };
 
   systemd.user.services.niri.enableDefaultPath = false;
