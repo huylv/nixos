@@ -89,7 +89,10 @@
   };
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [ "openssl-1.1.1w" ];
+  };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -111,6 +114,7 @@
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     google-chrome
     firefox
+    sublime4
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
