@@ -132,6 +132,7 @@
     google-chrome
     firefox
     sublime4
+    tree
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
