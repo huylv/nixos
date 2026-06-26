@@ -134,6 +134,8 @@
     firefox
     sublime4
     tree
+    jetbrains.idea
+    jetbrains.ruby-mine
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
