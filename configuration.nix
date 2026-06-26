@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      inputs.noctalia-greeter.nixosModules.default
     ];
 
   hardware.bluetooth.enable = true;
@@ -77,8 +78,8 @@
       enable = true;
       settings = {
         default_session = {
-          command = "${config.programs.niri.package}/bin/niri-session";
-          user = "huyle";
+          command = "${inputs.noctalia-greeter.packages.${pkgs.system}.default}/bin/noctalia-greeter-session -- --session niri";
+          user = "greeter";
         };
       };
     };
@@ -146,6 +147,23 @@
   programs = {
     niri.enable = true;
     fish.enable = true;
+
+    noctalia-greeter = {
+      enable = true;
+      package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+      # # Optional configuration
+      # greeter-args = "";
+      # settings = {
+      #   cursor = {
+      #     theme = "Adwaita";
+      #     size = 24;
+      #   };
+      #   keyboard = {
+      #     layout = "us";
+      #   };
+      # };
+    };
   };
 
   fonts.packages = with pkgs; [ nerd-fonts.jetbrains-mono ];
