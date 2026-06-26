@@ -133,6 +133,7 @@
     google-chrome
     firefox
     sublime4
+    gram
     tree
     jetbrains.idea
     jetbrains.ruby-mine
