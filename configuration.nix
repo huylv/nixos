@@ -183,6 +183,9 @@ in
     pkgs.tree
     pkgs.jetbrains.idea
     pkgs.jetbrains.ruby-mine
+    pkgs.socat
+    pkgs.jq
+
     pkgs'.logseq
   ];
 
