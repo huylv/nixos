@@ -2,14 +2,31 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ inputs, config, pkgs, ... }:
-
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      inputs.noctalia-greeter.nixosModules.default
-    ];
+  inputs,
+  config,
+  pkgs,
+  ...
+}:
+
+let
+  pkgs-unstable = import inputs.nixpkgs-unstable {
+    system = pkgs.system;
+    config = config.nixpkgs.config;
+  };
+
+  # Workaround for LogSeq, see https://github.com/nixos/nixpkgs/issues/535206
+  pkgs' = import (fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/ec0c722e017dfccbb2f66a8aafbe003320266d33.tar.gz";
+    sha256 = "0jws2i94asr1yish76799gmyw51dj98n8badq3snc8prifmsd3a5";
+  }) { system = pkgs.stdenv.hostPlatform.system; };
+in
+{
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    inputs.noctalia-greeter.nixosModules.default
+  ];
 
   hardware.bluetooth.enable = true;
 
@@ -34,7 +51,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "EULT-PF3RWA81"; # Define your hostname.
-  networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -42,6 +59,10 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+
+  # networking.hosts = {
+  #   "127.0.0.1" = [ "silverbullet.local" ];
+  # };
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
@@ -78,7 +99,9 @@
       enable = true;
       settings = {
         default_session = {
-          command = "${inputs.noctalia-greeter.packages.${pkgs.system}.default}/bin/noctalia-greeter-session -- --session niri";
+          command = "${
+            inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default
+          }/bin/noctalia-greeter-session -- --session niri";
           user = "greeter";
         };
       };
@@ -90,6 +113,23 @@
     };
 
     timesyncd.enable = true;
+
+    # silverbullet = {
+    #   enable = true;
+    #   spaceDir = "/var/lib/silverbullet";
+    # };
+
+    # # For SilverBullet, so that one can open silverbullet.local in the browser
+    # caddy = {
+    #   enable = true;
+
+    #   virtualHosts."silverbullet.local" = {
+    #     extraConfig = ''
+    #       tls internal
+    #       reverse_proxy localhost:3000
+    #     '';
+    #   };
+    # };
   };
 
   systemd.user.services.niri.enableDefaultPath = false;
@@ -98,7 +138,10 @@
   users.users."huyle" = {
     isNormalUser = true;
     description = "Huy Le";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     shell = pkgs.fish;
     # packages = with pkgs; [];
   };
@@ -106,37 +149,41 @@
   # Allow unfree packages
   nixpkgs.config = {
     allowUnfree = true;
-    permittedInsecurePackages = [ "openssl-1.1.1w" ];
+    permittedInsecurePackages = [
+      "openssl-1.1.1w"
+    ];
   };
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-  environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    nh
-    helix
-    wget
-    git
-    jujutsu
-    jjui
-    fish
-    zsh
+  environment.systemPackages = [
+    #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    pkgs.nh
+    pkgs.helix
+    pkgs.wget
+    pkgs.git
+    pkgs.jujutsu
+    pkgs.jjui
+    pkgs.fish
+    pkgs.zsh
+    pkgs.starship
     # Wezterm nightly
-    inputs.wezterm.packages.${pkgs.system}.default
-    nil
-    nixd
-    tigervnc
-    xwayland
-    xwayland-satellite
+    inputs.wezterm.packages.${pkgs.stdenv.hostPlatform.system}.default
+    pkgs.nil
+    pkgs.nixd
+    pkgs.tigervnc
+    pkgs.xwayland
+    pkgs.xwayland-satellite
     # Noctalia V5 Alpha
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-    google-chrome
-    firefox
-    sublime4
-    gram
-    tree
-    jetbrains.idea
-    jetbrains.ruby-mine
+    pkgs.google-chrome
+    pkgs.firefox
+    pkgs.sublime4
+    pkgs.gram
+    pkgs.tree
+    pkgs.jetbrains.idea
+    pkgs.jetbrains.ruby-mine
+    pkgs'.logseq
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
