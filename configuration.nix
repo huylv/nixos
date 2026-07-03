@@ -185,6 +185,7 @@ in
     pkgs.jetbrains.ruby-mine
     pkgs.socat
     pkgs.jq
+    pkgs.htop
 
     pkgs'.logseq
   ];
