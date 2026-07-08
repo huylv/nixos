@@ -193,6 +193,8 @@ in
     pkgs.tigervnc
     pkgs.xwayland
     pkgs.xwayland-satellite
+    pkgs.fzf
+    pkgs.fishPlugins.fzf-fish
     # Noctalia V5 Alpha
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.google-chrome
@@ -229,23 +231,16 @@ in
 
   programs = {
     niri.enable = true;
-    fish.enable = true;
+    fish = {
+      enable = true;
+      interactiveShellInit = ''
+        set fzf_history_time_format "%Y-%m-%d %H:%M"
+      '';
+    };
 
     noctalia-greeter = {
       enable = true;
       package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
-      # # Optional configuration
-      # greeter-args = "";
-      # settings = {
-      #   cursor = {
-      #     theme = "Adwaita";
-      #     size = 24;
-      #   };
-      #   keyboard = {
-      #     layout = "us";
-      #   };
-      # };
     };
   };
 
