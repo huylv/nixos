@@ -191,12 +191,12 @@ in
     pkgs.socat
     pkgs.jq
     pkgs.htop
+    pkgs-unstable.broot
     pkgs-unstable.flameshot
 
     pkgs.openconnect
     pkgs.networkmanager
     pkgs.networkmanagerapplet
-    pkgs.yazi
 
     pkgs'.logseq
   ];
